@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Certificate</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        @page {
+            size: 930px 600px;
+            margin: 0;
+        }
+        .certificate-body {
+            height: 930px !important;
+            width: 600px !important;
+            background: gray;
+            text-align: center;
+            background-repeat: no-repeat;
+            object-fit: cover;
+        }
+
+        .certificate-body .title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .certificate-body .subtitle {
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        .certificate-body .signature img {
+            height: 100px;
+            width: 120px;
+        }
+
+        /* .certificate-body div {
+            display: inline-block;
+        } */
+
+        .certificate-body .draggable-element {
+            cursor: move;
+        }
+
+        @foreach ($certificateItem as $item)
+            #{{ $item->element_id }} {
+                left: {{ $item->x_position }}px;
+                top: {{ $item->y_position }}px;
+                position: relative;
+            }
+        @endforeach
+    </style>
+</head>
+
+<body>
+    <div class="certificate-body" style="background-image: url({{ public_path($certificate->background) }}); ">
+        <div id="title" class="title draggable-element">{{ $certificate->title }}</div>
+        <div id="subtitle" class="subtitle draggable-element">{{ $certificate->sub_title }}
+        </div>
+        <div id="description" class="description draggable-element">
+            {{ $certificate->description }}</div>
+        <div id="signature" class="signature draggable-element">
+            <img src="{{ public_path($certificate->signature) }}" alt="">
+        </div>
+    </div>
+</body>
+
+</html>

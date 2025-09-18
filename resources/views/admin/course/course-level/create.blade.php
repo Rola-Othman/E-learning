@@ -1,0 +1,42 @@
+{{-- تصميم صفحة طلبات المدربين --}}
+@extends('admin.layouts.master') {{-- استدعاء قالب الصفحة  --}}
+
+@section('content')
+    {{-- محتوى الصفحة --}}
+    <div class="page-header">
+        <div class="page-body">
+            <div class="container-xl">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Create Level</h3>
+                        <div class="card-actions">
+                            <a href="{{ route('admin.course-level.index') }}" class="btn btn-primary">
+                                <i class="ti ti-arrow-back-up"></i>
+                                Back
+                            </a> {{-- الرجوع الى صفحة المستويات --}}
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <form action="{{ route('admin.course-level.store') }}" method="POST"> {{-- اضافة لغة جديدة --}}
+                            @csrf
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" name="name" id="name"
+                                    placeholder="Enter Level Name">
+                                <x-input-error :messages="$errors->get('name')" class='mt-2' /> {{-- عرض رسالة الخطأ في حال وجود خطأ --}}
+                            </div> {{-- حقل لاسم المستوى --}}
+
+                            <div class="mb-3">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="ti ti-device-floppy"></i>
+                                    Create Level
+                                </button>
+                            </div> {{-- حقل لاسم المستوى --}}
+                        </form>
+                    </div>
+                </div>
+                {{-- </div> --}}
+            </div>
+        </div>
+    @endsection
